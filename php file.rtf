@@ -1,0 +1,428 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang1033{\fonttbl{\f0\fnil\fcharset0 Times New Roman;}}
+{\*\generator Riched20 10.0.19041}\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\b\f0\fs24\lang9\par
+
+\pard\sa200\sl276\slmult1\qc\fs36 php codes\par
+
+\pard\sa200\sl276\slmult1\fs24\par
+\par
+\fs28 1. Hello World\par
+\b0\fs24 <?php\par
+echo "Hello, World!";\par
+?>\par
+\b Hint: \b0 Use echo to display text.\par
+\par
+\b\fs28 2. Add Two Numbers\par
+\b0\fs24 <?php\par
+$a = 10;\par
+$b = 20;\par
+$sum = $a + $b;\par
+echo "Sum = " . $sum;\par
+?>\par
+\b Hint: \b0 Store values in variables and use the + operator.\par
+\par
+\b\fs28 3. Check Even or Odd\par
+\b0\fs24 <?php\par
+$num = 15;\par
+if ($num % 2 == 0) \{\par
+    echo "Even Number";\par
+\} else \{\par
+    echo "Odd Number";\par
+\}\par
+?>\par
+\b Hint\b0 : Use the modulus operator (%). If the remainder is 0, the number is even.\par
+\par
+\b\fs28 4. Find the Largest Number\par
+\b0\fs24 <?php\par
+$a = 15;\par
+$b = 25;\par
+if ($a > $b) \{\par
+    echo "$a is the largest.";\par
+\} else \{\par
+    echo "$b is the largest.";\par
+\}\par
+?>\par
+\b Hint: \b0 Compare two numbers using the > operator\par
+\par
+\b\fs28 5. Print Numbers 1 to 10\par
+\b0\fs24 <?php\par
+for ($i = 1; $i <= 10; $i++) \{\par
+    echo $i . "<br>";\par
+\}\par
+?>\par
+\b Hint: \b0 Use a for loop.\par
+\par
+\b\fs28 6. Find the Factorial of a Number\par
+\b0\fs24 <?php\par
+$num = 5;\par
+$fact = 1;\par
+for ($i = 1; $i <= $num; $i++) \{\par
+    $fact = $fact * $i;\par
+\}\par
+echo "Factorial = " . $fact;\par
+?>\par
+\b Hint: \b0 Start with 1 and multiply it by every number from 1 to n.\par
+\par
+\b\fs28 7. Reverse a String\par
+\b0\fs24  <?php\par
+$text = "PHP";\par
+echo strrev($text);\par
+?>\par
+Hint: Use the built-in strrev() function\par
+\par
+\b 8. Check Leap Year\par
+\b0 <?php\par
+$year = 2024;\par
+if (($year % 400 == 0) || ($year % 4 == 0 && $year % 100 != 0)) \{\par
+    echo "Leap Year";\par
+\} else \{\par
+    echo "Not a Leap Year";\par
+\}\par
+?>\par
+\b Hint: \b0 A leap year is divisible by 400, or divisible by 4 but not by 100.\par
+\par
+\b\fs28 9. Find the Sum of Numbers from 1 to 10\par
+\b0\fs24 <?php\par
+$sum = 0;\par
+for ($i = 1; $i <= 10; $i++) \{\par
+    $sum += $i;\par
+\}\par
+echo "Sum = " . $sum;\par
+?>\par
+\b Hint: \b0 Use a loop and keep adding each number to a variable.\par
+\b\fs28\par
+10. Check Positive, Negative, or Zero\par
+\b0\fs24 <?php\par
+$num = -8;\par
+if ($num > 0) \{\par
+    echo "Positive";\par
+\} elseif ($num < 0) \{\par
+    echo "Negative";\par
+\} else \{\par
+    echo "Zero";\par
+\}\par
+?>\par
+\b Hint: \b0 Use if, else if, and else.\par
+\par
+\b\fs28 Medium lavel program\par
+1. Check Prime Number\b0\fs24\par
+<?php\par
+$num = 17;\par
+$isPrime = true;\par
+\par
+if ($num <= 1) \{\par
+    $isPrime = false;\par
+\}\par
+for ($i = 2; $i < $num; $i++) \{\par
+    if ($num % $i == 0) \{\par
+        $isPrime = false;\par
+        break;\par
+    \}\par
+\}\par
+if ($isPrime)\par
+    echo "Prime Number";\par
+else\par
+    echo "Not a Prime Number";\par
+?>\par
+Hint: A prime number has exactly two factors (1 and itself). Check divisibility from 2 to n-1.\par
+\par
+\b\fs28 2. Fibonacci Series\b0\fs24\par
+<?php\par
+$n = 10;\par
+$a = 0;\par
+$b = 1;\par
+echo "$a $b ";\par
+for ($i = 3; $i <= $n; $i++) \{\par
+    $c = $a + $b;\par
+    echo "$c ";\par
+    $a = $b;\par
+    $b = $c;\par
+\}\par
+?>0\par
+Hint: Each new number is the sum of the previous two numbers.\par
+\par
+\b\fs28 3. Reverse a Number\par
+\b0\fs24 <?php\par
+$num = 1234;\par
+$reverse = 0;\par
+\par
+while ($num > 0) \{\par
+    $digit = $num % 10;\par
+    $reverse = $reverse * 10 + $digit;\par
+    $num = (int)($num / 10);\par
+\}\par
+echo "Reverse = " . $reverse;\par
+?>\par
+Hint: Use % 10 to get the last digit and / 10 to remove it.\par
+\par
+\b\fs28 4. Check Palindrome Number\par
+\b0\fs24 <?php\par
+$num = 121;\par
+$temp = $num;\par
+$reverse = 0;\par
+while ($temp > 0) \{\par
+    $digit = $temp % 10;\par
+    $reverse = $reverse * 10 + $digit;\par
+    $temp = (int)($temp / 10);\par
+\}\par
+if ($num == $reverse)\par
+    echo "Palindrome";\par
+else\par
+    echo "Not Palindrome";\par
+?>\par
+Hint: Reverse the number and compare it with the original.\par
+\par
+\b\fs28 5. Find Maximum in an Array\par
+\b0\fs24 Hint: Assume the first element is the largest, then compare the rest.\par
+<?php\par
+$arr = array(10, 45, 22, 67, 34);\par
+$max = $arr[0];\par
+foreach ($arr as $value) \{\par
+    if ($value > $max) \{\par
+        $max = $value;\par
+    \}\par
+\}\par
+\par
+echo "Maximum = " . $max;\par
+?>\par
+\par
+\b\fs28 6. Count Vowels in a String\par
+\b0\fs24 <?php\par
+$str = "Programming";\par
+$count = 0;\par
+for ($i = 0; $i < strlen($str); $i++) \{\par
+    $ch = strtolower($str[$i]);\par
+    if ($ch == 'a' || $ch == 'e' || $ch == 'i' || $ch == 'o' || $ch == 'u') \{\par
+        $count++;\par
+    \}\par
+\}\par
+echo "Vowels = " . $count;\par
+?>\par
+Hint: Check each character against a, e, i, o, u.\par
+\par
+\par
+\b\fs28 7. Sort an Array\b0 .\par
+\fs24 <?php\par
+$arr = array(50, 10, 30, 20, 40);\par
+sort($arr);\par
+foreach ($arr as $value) \{\par
+    echo $value . " ";\par
+\}\par
+?>\par
+Hint: Use PHP's built-in sort() function\par
+\par
+\b\fs28 8. Multiplication Table\par
+\b0\fs24 Hint: Use a for loop from 1 to 10.\par
+<?php\par
+$num = 7;\par
+for ($i = 1; $i <= 10; $i++) \{\par
+    echo "$num x $i = " . ($num * $i) . "<br>";\par
+\}\par
+?>\par
+\par
+9\b\fs28 . Count Words in a String\par
+\b0\fs24 <?php\par
+$str = "PHP is easy to learn";\par
+\par
+echo "Words = " . str_word_count($str);\par
+?>\par
+Hint: Use the built-in str_word_count() function.\par
+\par
+\par
+\b\fs28 10. Search an Element in an Array\b0\fs24\par
+<?php\par
+$arr = array(10, 20, 30, 40, 50);\par
+$search = 30;\par
+$found = false;\par
+\par
+foreach ($arr as $value) \{\par
+    if ($value == $search) \{\par
+        $found = true;\par
+        break;\par
+    \}\par
+\}\par
+if ($found)\par
+    echo "Element Found";\par
+else\par
+    echo "Element Not Found";\par
+?>\par
+Hint: Loop through the array and compare each element.\par
+\par
+\b\fs28 hard level program\par
+\b0\fs24\par
+\b\fs28 1. Armstrong Number\par
+\b0\fs24 <?php\par
+$num = 153;\par
+$temp = $num;\par
+$sum = 0;\par
+while ($temp > 0) \{\par
+    $digit = $temp % 10;\par
+    $sum += $digit * $digit * $digit;\par
+    $temp = (int)($temp / 10);\par
+\}\par
+\par
+if ($sum == $num)\par
+    echo "Armstrong Number";\par
+else\par
+    echo "Not an Armstrong Number";\par
+?>\par
+Hint: Split each digit, cube it (or raise to the number of digits), add the results, and compare with the original number.\par
+\par
+\par
+\b\fs28 2. Matrix Addition\par
+\b0\fs24 <?php\par
+$a = [[1,2],[3,4]];\par
+$b = [[5,6],[7,8]];\par
+for($i=0;$i<2;$i++)\{\par
+    for($j=0;$j<2;$j++)\{\par
+        echo $a[$i][$j] + $b[$i][$j] . " ";\par
+    \}\par
+    echo "<br>";\par
+\}\par
+?>\par
+Hint: Add elements at the same row and column positions\par
+\par
+\b\fs28 3. Matrix Multiplication\b0\fs24\par
+<?php\par
+$a = [[1,2],[3,4]];\par
+$b = [[5,6],[7,8]];\par
+$result = [[0,0],[0,0]];\par
+for($i=0;$i<2;$i++)\{\par
+    for($j=0;$j<2;$j++)\{\par
+        for($k=0;$k<2;$k++)\{\par
+            $result[$i][$j] += $a[$i][$k] * $b[$k][$j];\par
+        \}\par
+    \}\par
+\}\par
+print_r($result);\par
+?>\par
+Hint: Multiply rows of the first matrix with columns of the second matrix.\par
+\par
+\par
+\b\fs28 4. Bubble Sort\par
+\b0\fs24 <?php\par
+$arr = [5,2,8,1,9];\par
+$n = count($arr);\par
+for($i=0;$i<$n-1;$i++)\{\par
+    for($j=0;$j<$n-$i-1;$j++)\{\par
+        if($arr[$j] > $arr[$j+1])\{\par
+            $temp = $arr[$j];\par
+            $arr[$j] = $arr[$j+1];\par
+            $arr[$j+1] = $temp;\par
+        \}\par
+    \}\par
+\}\par
+print_r($arr);\par
+?>\par
+Hint: Compare adjacent elements and swap them if they are in the wrong order.\par
+\par
+\par
+\b\fs28 5. Binary Search\b0\fs24\par
+<?php\par
+$arr = [10,20,30,40,50];\par
+$key = 30;\par
+$low = 0;\par
+$high = count($arr)-1;\par
+while($low <= $high)\{\par
+    $mid = (int)(($low+$high)/2);\par
+    if($arr[$mid] == $key)\{\par
+        echo "Element Found";\par
+        break;\par
+    \}\par
+    elseif($arr[$mid] < $key)\{\par
+        $low = $mid + 1;\par
+    \}\par
+    else\{\par
+        $high = $mid - 1;\par
+    \}\par
+\}\par
+?>\par
+Hint: The array must be sorted. Compare the middle element with the target value\par
+\b\fs28\par
+6. Decimal to Binary\par
+\b0\fs24 <?php\par
+$num = 10;\par
+echo decbin($num);\par
+?>\par
+Hint: Repeatedly divide the number by 2 and store the remainders.\par
+\par
+\par
+\b\fs28 7. Count Character Frequency\b0\fs24\par
+<?php\par
+$str = "programming";\par
+$count = [];\par
+for($i=0;$i<strlen($str);$i++)\{\par
+    $ch = $str[$i];\par
+    if(isset($count[$ch]))\par
+        $count[$ch]++;\par
+    else\par
+        $count[$ch]=1;\par
+\}\par
+print_r($count);\par
+?>\par
+Hint: Store the count of each character using an associative array.\par
+\par
+\par
+\b\fs28 8. Remove Duplicate Elements from an Array\par
+\b0\fs24 <?php\par
+$arr = [1,2,2,3,4,4,5];\par
+$result = array_unique($arr);\par
+print_r($result);\par
+?>\par
+Hint: Use the built-in array_unique() function.\par
+\par
+\par
+\b\fs28 9. Student Grade System\par
+\b0\fs24 <?php\par
+$marks = 82;\par
+if($marks >= 90)\par
+    echo "Grade A";\par
+elseif($marks >= 75)\par
+    echo "Grade B";\par
+elseif($marks >= 50)\par
+    echo "Grade C";\par
+else\par
+    echo "Fail";\par
+?>\par
+Hint: Use multiple if...elseif...else conditions.\par
+\par
+\par
+\b\fs28 10. Login Authentication\par
+\b0\fs24 <?php\par
+$username = "admin";\par
+$password = "1234";\par
+$inputUser = "admin";\par
+$inputPass = "1234";\par
+if($username == $inputUser && $password == $inputPass)\par
+    echo "Login Successful";\par
+else\par
+    echo "Invalid Username or Password";\par
+?>\par
+Hint: Compare the entered username and password with the stored values.\par
+\par
+ \b\fs28 Interview Questions \par
+\par
+\b0\fs24 What is PHP?\par
+What are the features of PHP?\par
+What are the data types in PHP?\par
+What is the difference between echo and print?\par
+What is the difference between == and ===?\par
+What is the difference between GET and POST?\par
+What are sessions and cookies in PHP?\par
+What is the difference between include and require?\par
+What are PHP superglobal variables?\par
+How do you connect PHP with a MySQL database?\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+}
+ 
