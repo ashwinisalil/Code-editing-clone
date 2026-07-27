@@ -214,6 +214,6 @@
     </div>
 
     <!-- Script triggers -->
-    <script src="settings.js"></script>
+    <script src="settings.js?v=1.0.1"></script>
 </body>
 </html>

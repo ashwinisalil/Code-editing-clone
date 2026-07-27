@@ -390,6 +390,19 @@ document.addEventListener("DOMContentLoaded", () => {
         gameState.unlockedHints[key][hintIndex] = true;
 
         updateStatsUI();
+
+        // Add Hint Used Notification
+        const hintNotif = {
+            id: "notif_hint_" + Date.now(),
+            type: "hint",
+            icon: "💡",
+            message: `<strong>Hint ${hintIndex + 1} unlocked.</strong> 5 Coins deducted.`,
+            time: "Just now"
+        };
+        let notifs = JSON.parse(localStorage.getItem("gameState_notificationsList") || "[]");
+        notifs.unshift(hintNotif);
+        localStorage.setItem("gameState_notificationsList", JSON.stringify(notifs));
+        localStorage.setItem("gameState_notificationsRead", "false");
         
         // Refresh display
         const problemList = window.challengesDatabase[lang][diff];
@@ -482,11 +495,37 @@ document.addEventListener("DOMContentLoaded", () => {
                         renderProblemBadges();
                     }
 
+                    // Add Completed Challenge Notification
+                    const completedNotif = {
+                        id: "notif_solved_" + Date.now(),
+                        type: "goal",
+                        icon: "✅",
+                        message: `<strong>Congratulations!</strong> You solved the challenge. You earned +10 Points and +10 Coins.`,
+                        time: "Just now"
+                    };
+                    let notifs = JSON.parse(localStorage.getItem("gameState_notificationsList") || "[]");
+                    notifs.unshift(completedNotif);
+                    localStorage.setItem("gameState_notificationsList", JSON.stringify(notifs));
+                    localStorage.setItem("gameState_notificationsRead", "false");
+
                     // Display success reward panel
                     setTimeout(() => {
                         rewardOverlay.classList.add("show");
                         playLevelUpSound();
                     }, 600);
+                } else {
+                    // Add Wrong Answer Notification
+                    const wrongNotif = {
+                        id: "notif_wrong_" + Date.now(),
+                        type: "streak",
+                        icon: "❌",
+                        message: `<strong>Incorrect solution.</strong> Try again! You can use a hint if needed.`,
+                        time: "Just now"
+                    };
+                    let notifs = JSON.parse(localStorage.getItem("gameState_notificationsList") || "[]");
+                    notifs.unshift(wrongNotif);
+                    localStorage.setItem("gameState_notificationsList", JSON.stringify(notifs));
+                    localStorage.setItem("gameState_notificationsRead", "false");
 
                     printToTerminal("Compilation Error: Program check failed!", "error");
                     printToTerminal("Expected correct code format:", "info");

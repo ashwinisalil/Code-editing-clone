@@ -346,4 +346,15 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (e) {}
     }
 
+    // Trigger Welcome Toast if they just logged in
+    const justLoggedIn = localStorage.getItem("justLoggedInFlag");
+    if (justLoggedIn === "true") {
+        localStorage.removeItem("justLoggedInFlag");
+        setTimeout(() => {
+            if (window.showNotificationToast) {
+                window.showNotificationToast("🎉", `<strong>Welcome back, ${username}!</strong> Ready for today's coding challenge?`, "goal");
+            }
+        }, 800);
+    }
+
 });

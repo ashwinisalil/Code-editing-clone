@@ -254,7 +254,7 @@
                         <div class="sub-card-header">
                             <h3><i class="fa-solid fa-list-check"></i> Recent Challenges</h3>
                         </div>
-                        <ul class="recent-challenges-list">
+                        <ul class="recent-challenges-list" id="recent-challenges-list">
                             <li>
                                 <div class="rc-info">
                                     <i class="fa-solid fa-circle-check rc-success"></i>
@@ -388,7 +388,8 @@
     </style>
 
     <!-- Script triggers -->
-    <script src="profile.js?v=1.0.7"></script>
+    <script src="challenges_db.js?v=1.0.1"></script>
+    <script src="profile.js?v=1.0.8"></script>
     <script src="notifications.js?v=1.0.1"></script>
 </body>
 </html>

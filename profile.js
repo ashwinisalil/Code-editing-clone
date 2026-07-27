@@ -158,6 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // Update individual language levels dynamically from DB state
                 updateLanguageProgressUI(dbSolved);
+                updateRecentChallengesUI(dbSolved);
             }
         })
         .catch(err => console.warn("Failed loading synced stats from DB:", err));
@@ -221,12 +222,75 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
 
+    // Reusable helper to update Recent Challenges list dynamically
+    const updateRecentChallengesUI = (solvedObj) => {
+        const listContainer = document.getElementById("recent-challenges-list");
+        if (!listContainer) return;
+
+        listContainer.innerHTML = "";
+
+        let cleanSolved = solvedObj;
+        if (Array.isArray(cleanSolved) || !cleanSolved) {
+            cleanSolved = {};
+        }
+
+        const solvedList = [];
+        const db = window.challengesDatabase || {};
+
+        Object.keys(cleanSolved).forEach(lang => {
+            const solvedIds = cleanSolved[lang] || [];
+            solvedIds.forEach(id => {
+                let title = `${lang} Challenge #${id}`;
+                if (db[lang]) {
+                    ["easy", "medium", "hard"].forEach(diff => {
+                        if (db[lang][diff]) {
+                            const found = db[lang][diff].find(item => item.id === id);
+                            if (found && found.title) {
+                                title = found.title;
+                            }
+                        }
+                    });
+                }
+                
+                solvedList.push({
+                    lang: lang,
+                    title: title,
+                    id: id
+                });
+            });
+        });
+
+        if (solvedList.length === 0) {
+            listContainer.innerHTML = `
+                <li style="justify-content: center; padding: 25px; color: var(--text-muted); font-size: 0.85rem; border-bottom: none;">
+                    No challenges solved yet. <a href="challenges.php" style="color: var(--primary); margin-left: 5px; font-weight: 600; text-decoration: none;">Start Coding!</a>
+                </li>
+            `;
+            return;
+        }
+
+        const recentSolved = solvedList.slice(-5).reverse();
+
+        recentSolved.forEach(item => {
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <div class="rc-info">
+                    <i class="fa-solid fa-circle-check rc-success" style="color: #10b981; margin-right: 8px;"></i>
+                    <span style="font-weight: 600; color: #fff;">${item.title}</span>
+                </div>
+                <span class="rc-status-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700;">Completed</span>
+            `;
+            listContainer.appendChild(li);
+        });
+    };
+
     // Update individual language levels dynamically on page load from local state
     let safeSolvedChallenges = solvedChallenges;
     if (Array.isArray(safeSolvedChallenges) || !safeSolvedChallenges) {
         safeSolvedChallenges = {};
     }
     updateLanguageProgressUI(safeSolvedChallenges);
+    updateRecentChallengesUI(safeSolvedChallenges);
 
     // ==========================================
     // 3. EDIT PROFILE MODAL LOGIC
@@ -289,6 +353,19 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("profile-username").textContent = newUsername;
             document.getElementById("profile-bio").textContent = newBio;
             document.getElementById("header-user-greeting").innerHTML = `Hello, ${newName} <i class="fa-solid fa-chevron-down"></i>`;
+
+            // Add Profile Update Notification
+            const profileNotif = {
+                id: "notif_profile_" + Date.now(),
+                type: "goal",
+                icon: "👤",
+                message: `<strong>Profile Update:</strong> Your profile has been updated successfully.`,
+                time: "Just now"
+            };
+            let notifs = JSON.parse(localStorage.getItem("gameState_notificationsList") || "[]");
+            notifs.unshift(profileNotif);
+            localStorage.setItem("gameState_notificationsList", JSON.stringify(notifs));
+            localStorage.setItem("gameState_notificationsRead", "false");
 
             // Close Modal
             editModal.classList.remove("show");

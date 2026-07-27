@@ -107,6 +107,11 @@
                             <input type="password" id="password" placeholder="Password" required>
                         </div>
 
+                        <!-- Forgot Password Link -->
+                        <div class="forgot-link-wrapper" id="forgot-link-wrapper" style="text-align: right; margin-top: -8px; margin-bottom: 15px; display: none;">
+                            <a href="#" id="forgot-password-trigger" style="color: #a78bfa; font-size: 0.8rem; text-decoration: none; font-weight: 600; transition: opacity 0.2s;">Forgot Password?</a>
+                        </div>
+
                         <!-- Confirm Password (Only in Sign Up mode) -->
                         <div class="input-field signup-field">
                             <i class="fa-solid fa-lock"></i>
@@ -134,7 +139,83 @@
         </div>
     </div>
 
+    <!-- Forgot Password Modal Overlay -->
+    <div class="forgot-modal-overlay" id="forgot-modal">
+        <div class="forgot-card">
+            <button class="btn-close-forgot-modal" id="btn-close-forgot">&times;</button>
+            <h2 class="forgot-modal-title" style="color: #fff; font-size: 1.5rem; font-weight: 800; margin-bottom: 5px;"><i class="fa-solid fa-key" style="color: #a78bfa; margin-right: 8px;"></i> Reset Password</h2>
+            <p class="forgot-modal-subtitle" style="color: #8585ad; font-size: 0.85rem; margin-bottom: 25px;">Enter your email and new password to reset it</p>
+            
+            <form id="form-forgot-password">
+                <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+                    <label for="forgot-email" style="display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600;">Email Address</label>
+                    <input type="email" id="forgot-email" placeholder="Enter your email" required style="width: 100%; padding: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(138, 92, 246, 0.2); border-radius: 10px; color: #fff; outline: none; font-family: 'Outfit';">
+                </div>
+                <div class="form-group" style="margin-bottom: 25px; text-align: left;">
+                    <label for="forgot-new-password" style="display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600;">New Password</label>
+                    <input type="password" id="forgot-new-password" placeholder="Enter new password" required style="width: 100%; padding: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(138, 92, 246, 0.2); border-radius: 10px; color: #fff; outline: none; font-family: 'Outfit';">
+                </div>
+                <button type="submit" class="btn-submit-forgot" style="width: 100%; padding: 14px; background: #8a5cf6; color: #fff; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; transition: background 0.2s, transform 0.1s; font-family: 'Outfit';">Reset Password</button>
+            </form>
+        </div>
+    </div>
+
+    <style>
+    .forgot-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(12px);
+        z-index: 999999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .forgot-modal-overlay.show {
+        display: flex;
+        opacity: 1;
+    }
+    .forgot-card {
+        background: rgba(22, 22, 34, 0.98);
+        border: 1px solid rgba(138, 92, 246, 0.25);
+        border-radius: 20px;
+        padding: 35px 30px;
+        width: 90%;
+        max-width: 420px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+        font-family: 'Outfit', sans-serif;
+    }
+    .btn-close-forgot-modal {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        background: none;
+        border: none;
+        color: #8585ad;
+        font-size: 1.8rem;
+        cursor: pointer;
+        line-height: 1;
+        transition: color 0.2s;
+    }
+    .btn-close-forgot-modal:hover {
+        color: #fff;
+    }
+    .btn-submit-forgot:hover {
+        background: #7c3aed;
+    }
+    .btn-submit-forgot:active {
+        transform: scale(0.98);
+    }
+    </style>
+
     <!-- Custom Script -->
-    <script src="login.js?v=1.0.1"></script>
+    <script src="login.js?v=1.0.2"></script>
 </body>
 </html>

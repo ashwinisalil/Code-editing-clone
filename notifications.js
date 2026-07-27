@@ -1,6 +1,66 @@
 // notifications.js - Dynamic notifications dropdown and manager for CodeClash
 
 document.addEventListener("DOMContentLoaded", () => {
+    
+    // Define Global function to trigger phone style push notification toast
+    window.showNotificationToast = (icon, message, type) => {
+        const newNotif = {
+            id: "notif_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5),
+            type: type || "goal",
+            icon: icon || "🔔",
+            message: message,
+            time: "Just now"
+        };
+        let notifs = JSON.parse(localStorage.getItem("gameState_notificationsList") || "[]");
+        notifs.unshift(newNotif);
+        localStorage.setItem("gameState_notificationsList", JSON.stringify(notifs));
+        localStorage.setItem("gameState_notificationsRead", "false");
+
+        const bellDot = document.querySelector(".bell-dot");
+        if (bellDot) bellDot.style.display = "block";
+
+        const banner = document.createElement("div");
+        banner.className = `phone-notification-banner ${newNotif.type}`;
+        banner.innerHTML = `
+            <div class="pnb-icon">${newNotif.icon}</div>
+            <div class="pnb-body">
+                <div class="pnb-header">
+                    <span class="pnb-app-name">CodeClash Arena</span>
+                    <span class="pnb-time-badge">now</span>
+                </div>
+                <p class="pnb-message">${newNotif.message}</p>
+            </div>
+            <button class="pnb-close-btn">&times;</button>
+        `;
+
+        document.body.appendChild(banner);
+
+        setTimeout(() => {
+            banner.classList.add("show");
+        }, 100);
+
+        const dismissBanner = () => {
+            banner.classList.remove("show");
+            setTimeout(() => {
+                banner.remove();
+            }, 400);
+        };
+
+        const closeBtn = banner.querySelector(".pnb-close-btn");
+        if (closeBtn) {
+            closeBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                dismissBanner();
+            });
+        }
+
+        setTimeout(dismissBanner, 4000);
+        
+        if (typeof renderNotifications === "function") {
+            renderNotifications();
+        }
+    };
+
     const bell = document.querySelector(".bell-notification");
     if (!bell) return;
 
@@ -129,6 +189,88 @@ document.addEventListener("DOMContentLoaded", () => {
                 color: #334155;
                 margin-bottom: 8px;
                 display: block;
+            }
+            .phone-notification-banner {
+                position: fixed;
+                top: -120px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 90%;
+                max-width: 420px;
+                background: rgba(22, 22, 34, 0.95);
+                backdrop-filter: blur(15px);
+                border: 1.5px solid rgba(138, 92, 246, 0.4);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(138, 92, 246, 0.25);
+                border-radius: 18px;
+                padding: 14px 18px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                z-index: 1000000;
+                transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+                opacity: 0;
+                font-family: 'Outfit', sans-serif;
+            }
+            .phone-notification-banner.show {
+                top: 20px;
+                opacity: 1;
+            }
+            .pnb-icon {
+                font-size: 1.5rem;
+                background: rgba(138, 92, 246, 0.15);
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+            .phone-notification-banner.streak .pnb-icon { background: rgba(249, 115, 22, 0.15); }
+            .phone-notification-banner.hint .pnb-icon { background: rgba(234, 179, 8, 0.15); }
+            .pnb-body {
+                flex: 1;
+            }
+            .pnb-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 3px;
+            }
+            .pnb-app-name {
+                font-size: 0.75rem;
+                color: #a78bfa;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+            }
+            .pnb-time-badge {
+                font-size: 0.65rem;
+                color: #64748b;
+            }
+            .pnb-message {
+                margin: 0;
+                font-size: 0.85rem;
+                color: #cbd5e1;
+                line-height: 1.4;
+                text-align: left;
+            }
+            .pnb-message strong {
+                color: #fff;
+                font-weight: 600;
+            }
+            .pnb-close-btn {
+                background: none;
+                border: none;
+                color: #64748b;
+                font-size: 1.4rem;
+                cursor: pointer;
+                padding: 0;
+                line-height: 1;
+                transition: color 0.2s;
+            }
+            .pnb-close-btn:hover {
+                color: #fff;
             }
         `;
         document.head.appendChild(style);

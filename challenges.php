@@ -279,7 +279,7 @@
 
     <!-- Custom Database & Script -->
     <script src="challenges_db.js?v=1.0.1"></script>
-    <script src="script.js?v=1.0.5"></script>
+    <script src="script.js?v=1.0.6"></script>
     <script src="notifications.js?v=1.0.1"></script>
 </body>
 </html>

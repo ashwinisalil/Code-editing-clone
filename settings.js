@@ -108,9 +108,33 @@ document.addEventListener("DOMContentLoaded", () => {
             const compileAlerts = localStorage.getItem("pref_compile_alerts") !== "false";
             const reminders = localStorage.getItem("pref_reminders") !== "false";
 
+            // Load notifications from local storage
+            let notifs = JSON.parse(localStorage.getItem("gameState_notificationsList") || "[]");
+            let notifsHtml = '';
+            if (notifs.length === 0) {
+                notifsHtml = `
+                    <div style="text-align: center; padding: 25px; color: var(--text-muted); font-size: 0.85rem;">
+                        <i class="fa-regular fa-bell-slash" style="font-size: 1.8rem; display: block; margin-bottom: 8px; opacity: 0.5;"></i>
+                        No notifications received yet.
+                    </div>
+                `;
+            } else {
+                notifs.forEach(n => {
+                    notifsHtml += `
+                        <div style="display: flex; gap: 12px; padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); align-items: flex-start; text-align: left;">
+                            <span style="font-size: 1.2rem; background: rgba(138, 92, 246, 0.15); border-radius: 8px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">${n.icon}</span>
+                            <div style="flex: 1;">
+                                <p style="margin: 0; font-size: 0.85rem; color: #cbd5e1; line-height: 1.4;">${n.message}</p>
+                                <span style="font-size: 0.7rem; color: #64748b; margin-top: 4px; display: block;">${n.time || 'Just now'}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
             const title = `<i class="fa-solid fa-bell"></i> Message Notifications`;
             const content = `
-                <div class="toggle-row">
+                <div class="toggle-row" style="margin-bottom: 10px;">
                     <div class="toggle-info">
                         <span class="toggle-label">Challenge Sounds</span>
                         <span class="toggle-desc">Play audio chimes on success/error</span>
@@ -120,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span class="slider"></span>
                     </label>
                 </div>
-                <div class="toggle-row">
+                <div class="toggle-row" style="margin-bottom: 10px;">
                     <div class="toggle-info">
                         <span class="toggle-label">Compile Alerts</span>
                         <span class="toggle-desc">Show compiler overlay banners</span>
@@ -130,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span class="slider"></span>
                     </label>
                 </div>
-                <div class="toggle-row">
+                <div class="toggle-row" style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 15px;">
                     <div class="toggle-info">
                         <span class="toggle-label">Daily Reminder</span>
                         <span class="toggle-desc">Notify to maintain daily streak logs</span>
@@ -139,6 +163,16 @@ document.addEventListener("DOMContentLoaded", () => {
                         <input type="checkbox" id="toggle-reminders" ${reminders ? 'checked' : ''}>
                         <span class="slider"></span>
                     </label>
+                </div>
+                
+                <!-- Chat / List History of Notifications -->
+                <h4 style="color: #fff; font-size: 0.95rem; margin-bottom: 12px; text-align: left; display: flex; justify-content: space-between; align-items: center; font-family: 'Outfit';">
+                    <span><i class="fa-solid fa-clock-rotate-left" style="color: #a78bfa; margin-right: 6px;"></i> Notifications History</span>
+                    <button id="btn-clear-settings-notifs" style="background: none; border: none; color: #ef4444; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s;">Clear All</button>
+                </h4>
+                
+                <div class="settings-notifications-list" id="settings-notifications-list" style="max-height: 200px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(0,0,0,0.2); padding: 5px; margin-bottom: 10px;">
+                    ${notifsHtml}
                 </div>
             `;
             openDetailModal(title, content);
@@ -432,6 +466,31 @@ document.addEventListener("DOMContentLoaded", () => {
         if (selectFontSize) {
             selectFontSize.addEventListener("change", (e) => {
                 localStorage.setItem("pref_font_size", e.target.value);
+            });
+        }
+
+        // J. Clear Settings Notifications History button click
+        const btnClearSettingsNotifs = document.getElementById("btn-clear-settings-notifs");
+        if (btnClearSettingsNotifs) {
+            btnClearSettingsNotifs.addEventListener("click", () => {
+                localStorage.setItem("gameState_notificationsList", "[]");
+                
+                // Clear the list element visual HTML
+                const listEl = document.getElementById("settings-notifications-list");
+                if (listEl) {
+                    listEl.innerHTML = `
+                        <div style="text-align: center; padding: 25px; color: var(--text-muted); font-size: 0.85rem;">
+                            <i class="fa-regular fa-bell-slash" style="font-size: 1.8rem; display: block; margin-bottom: 8px; opacity: 0.5;"></i>
+                            No notifications received yet.
+                        </div>
+                    `;
+                }
+                
+                // Hide header bell dot if exists
+                const bellDot = document.querySelector(".bell-dot");
+                if (bellDot) bellDot.style.display = "none";
+                
+                alert("Notifications history successfully cleared!");
             });
         }
 

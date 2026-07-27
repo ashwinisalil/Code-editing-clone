@@ -36,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const setAuthMode = (signIn) => {
         isSignInMode = signIn;
         const submitIcon = btnAuthSubmit.querySelector("i");
+        const forgotLink = document.getElementById("forgot-link-wrapper");
 
         if (isSignInMode) {
             // Switch to Sign In Mode
@@ -49,6 +50,8 @@ document.addEventListener("DOMContentLoaded", () => {
             
             toggleLbl.textContent = "Don't have an account?";
             authToggleBtn.textContent = "Register";
+
+            if (forgotLink) forgotLink.style.display = "block";
 
             // Remove required constraint on signup inputs so submission is not blocked
             inputName.removeAttribute("required");
@@ -65,6 +68,8 @@ document.addEventListener("DOMContentLoaded", () => {
             
             toggleLbl.textContent = "Already have an account?";
             authToggleBtn.textContent = "Login";
+
+            if (forgotLink) forgotLink.style.display = "none";
 
             // Restore required constraint
             inputName.setAttribute("required", "");
@@ -119,6 +124,20 @@ document.addEventListener("DOMContentLoaded", () => {
                     localStorage.setItem("gameState_unlockedHints", data.data.unlocked_hints || "{}");
                     localStorage.setItem("gameState_attempts", data.data.attempts || "0");
 
+                    // Push Welcome Notification to localStorage
+                    const welcomeNotif = {
+                        id: "notif_welcome_" + Date.now(),
+                        type: "goal",
+                        icon: "🎉",
+                        message: `<strong>Welcome back, ${data.data.username}!</strong> Ready for today's coding challenge?`,
+                        time: "Just now"
+                    };
+                    let notifs = JSON.parse(localStorage.getItem("gameState_notificationsList") || "[]");
+                    notifs.unshift(welcomeNotif);
+                    localStorage.setItem("gameState_notificationsList", JSON.stringify(notifs));
+                    localStorage.setItem("gameState_notificationsRead", "false");
+                    localStorage.setItem("justLoggedInFlag", "true");
+
                     alert(`Welcome back, ${data.data.username}! Preparing editor arena...`);
                     window.location.href = "dashboard.php";
                 } else {
@@ -165,4 +184,60 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // ==========================================
+    // FORGOT PASSWORD MODAL LISTENERS
+    // ==========================================
+    const forgotTrigger = document.getElementById("forgot-password-trigger");
+    const forgotModal = document.getElementById("forgot-modal");
+    const btnCloseForgot = document.getElementById("btn-close-forgot");
+    const formForgot = document.getElementById("form-forgot-password");
+
+    if (forgotTrigger && forgotModal) {
+        forgotTrigger.addEventListener("click", (e) => {
+            e.preventDefault();
+            forgotModal.classList.add("show");
+        });
+    }
+
+    if (btnCloseForgot && forgotModal) {
+        btnCloseForgot.addEventListener("click", () => {
+            forgotModal.classList.remove("show");
+        });
+    }
+
+    if (forgotModal) {
+        forgotModal.addEventListener("click", (e) => {
+            if (e.target === forgotModal) {
+                forgotModal.classList.remove("show");
+            }
+        });
+    }
+
+    if (formForgot) {
+        formForgot.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const emailVal = document.getElementById("forgot-email").value.trim();
+            const passwordVal = document.getElementById("forgot-new-password").value.trim();
+
+            fetch("auth_forgot.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: emailVal, password: passwordVal })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "success") {
+                    alert(data.message);
+                    forgotModal.classList.remove("show");
+                    formForgot.reset();
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Reset request failed. Make sure your local server is running.");
+            });
+        });
+    }
 });
